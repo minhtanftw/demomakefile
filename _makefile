@@ -1,0 +1,28 @@
+#Compiler
+CXX = g++
+#Compiler flags
+CXXFLAGS = -Wall -g
+#Target executable 
+TARGET = main
+#For deleting the target 
+TARGET_DEL = main.exe
+
+#Source files
+SRCS = main.cpp print.cpp factorial.cpp multiply.cpp
+#Object files
+OBJS = $(SRCS:.cpp=.o)
+
+#Default rule to build and run the target
+all :$(TARGET) run
+#Rule to link object file into the excutable target
+$(TARGET): $(OBJS)
+	$(CXX) $(CXXFLAGS) -o  $(TARGET) $(OBJS)
+#RUle to compile source files into object files
+%.o: %.cpp
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+#Rule to run the target executable
+run :$(TARGET)	
+	$(TARGET)	
+#Clean rule to remove generated files
+clean:
+	del $(TARGET_DEL) $(OBJS)
